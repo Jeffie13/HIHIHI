@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>unknown</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(#0d1b2a, #1b263b);
+            overflow: hidden;
+            color: #fff;
+        }
+
+        /* Snowflakes */
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: #fff;
+            font-size: 1em;
+            user-select: none;
+            pointer-events: none;
+            animation-name: fall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        /* Card */
+        .card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 25px;
+            padding: 50px 40px;
+            text-align: center;
+            max-width: 500px;
+            box-shadow: 0 0 60px rgba(255, 215, 0, 0.5), 0 0 100px rgba(255, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 60px rgba(255, 215, 0, 0.5), 0 0 100px rgba(255, 0, 0, 0.3); }
+            50% { box-shadow: 0 0 80px rgba(255, 215, 0, 0.8), 0 0 120px rgba(255, 0, 0, 0.5); }
+            100% { box-shadow: 0 0 60px rgba(255, 215, 0, 0.5), 0 0 100px rgba(255, 0, 0, 0.3); }
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5em;
+            color: #FFD700;
+            text-shadow: 2px 2px 10px #ff0000;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+
+        .gift-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(45deg, #ff0000, #ff8c00, #ffd700);
+            background-size: 200% 200%;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            animation: rainbow 3s linear infinite;
+            transition: transform 0.3s;
+        }
+
+        .gift-button:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Lights */
+        .lights {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .light {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            box-shadow: 0 0 20px red;
+            animation: blink 2s infinite alternate;
+        }
+
+        @keyframes blink {
+            0% { opacity: 0.1; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
+            100% { opacity: 0.1; transform: scale(0.5); }
+        }
+
+        /* Gift message fade-in */
+        .gift-message {
+            margin-top: 20px;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+
+        .gift-message.show {
+            opacity: 1;
+        }
+
+        /* Hide elements */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Snowflakes -->
+    <script>
+        const snowCount = 70;
+        for(let i=0; i<snowCount; i++){
+            const snow = document.createElement('div');
+            snow.classList.add('snowflake');
+            snow.style.left = Math.random() * 100 + 'vw';
+            snow.style.animationDuration = (5 + Math.random() * 10) + 's';
+            snow.style.fontSize = (10 + Math.random() * 25) + 'px';
+            snow.innerText = '❄';
+            document.body.appendChild(snow);
+        }
+    </script>
+
+    <!-- Lights -->
+    <div class="lights"></div>
+    <script>
+        const colors = ['#ff0000', '#00ff00', '#ffff00', '#00ffff', '#ff00ff', '#ff8c00'];
+        for(let i=0;i<30;i++){
+            const light = document.createElement('div');
+            light.classList.add('light');
+            light.style.left = Math.random() * 100 + '%';
+            light.style.top = Math.random() * 100 + '%';
+            light.style.background = colors[Math.floor(Math.random()*colors.length)];
+            light.style.boxShadow = `0 0 20px ${light.style.background}`;
+            light.style.animationDuration = (1 + Math.random()*2) + 's';
+            document.querySelector('.lights').appendChild(light);
+        }
+    </script>
+
+    <div class="card" id="card">
+        <div id="intro">
+            <h1>Merry Christmas!</h1>
+            <p>Merry Christmas po Future Teacher Lara!</p>
+            <button class="gift-button" id="giftButton">Open Your Gift 🎁</button>
+        </div>
+        <p class="gift-message" id="giftMessage"></p>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="christmas.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
+
+    <script>
+        const giftButton = document.getElementById('giftButton');
+        const giftMessage = document.getElementById('giftMessage');
+        const intro = document.getElementById('intro');
+        const audio = document.getElementById('bgMusic');
+
+        giftButton.addEventListener('click', () => {
+            // Hide the intro content
+            intro.classList.add('hidden');
+
+            // Set and show the gift message
+            const giftMessage = document.getElementById("giftMessage");
+
+giftMessage.textContent = `
+Hi po Future Teacher Lara,
+
+Kahit malayo tayo, every thought of you makes my days brighter.
+Talagang na-appreciate ko yung bawat moment natin, kahit sa messages o calls lang,
+at I hope we continue to grow closer kahit hindi pa tayo nagkikita.
+
+You’re really special sa akin 🩷
+Sana maging meaningful at masaya ang holidays mo.
+Wish ko lang po, sana matupad mo lahat ng pangarap mo.
+Konting tiis na lang, at laging magtiwala sa sarili mo at kay God.
+
+Merry Christmas po! 🎄
+`;
+
+            giftMessage.classList.add('show');
+
+            // Play music
+            audio.play().catch(err => console.log("Audio autoplay blocked", err));
+        });
+    </script>
+
+</body>
+</html>
